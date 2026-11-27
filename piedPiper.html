@@ -106,8 +106,8 @@
 
         // The ESP32 sends the number as text, e.g. "42"
         characteristic.addEventListener("characteristicvaluechanged", e => {
-            $("distance").textContent = e.target.value.getUint8(0);
-            $("compass").textContent = e.target.value.getUint8(1);
+            $("distance").textContent = e.target.value.getUint16(0);
+            $("compass").textContent = e.target.value.getUint16(1);
         });
         await characteristic.startNotifications();
 
